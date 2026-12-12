@@ -1,0 +1,4 @@
+interface:
+  display_name: "运单核对 · 单价版"
+  short_description: "按合同复算快递账单，分开列出费用差异、重复单号与待核实记录"
+  default_prompt: "使用 $yundan-check 核对我的脱敏快递账单，给出差异清单并保留源行号。"

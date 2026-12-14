@@ -1,6 +1,6 @@
 # 运单核对 · 快递运费对账
 
-[**下载离线版 HTML**](https://github.com/suoyong20-droid/yundan-check/releases/latest/download/yundan.html) · [使用示例 CSV](examples/bill.csv) · [问题反馈](https://github.com/suoyong20-droid/yundan-check/issues)
+[**下载离线版 HTML**](https://github.com/suoyong20-droid/yundan-check/releases/latest/download/yundan.html) · [下载免费技能包](https://github.com/suoyong20-droid/yundan-check/releases/latest/download/yundan-check.zip) · [示例 CSV](examples/bill.csv) · [问题反馈](https://github.com/suoyong20-droid/yundan-check/issues)
 
 商家拿到快递月结账单后，怎么查出重复的运单、算错的续重、与仓库记录不符的计费重量？把同一合同价的 XLSX 或 CSV 文件拖进页面，逐行复算，再导出带原始行号的 Excel 报告。文件留在浏览器内，离线可用，不需要账号或安装插件。
 
@@ -26,7 +26,7 @@
 
 **适用边界** 单价版一次核对一组费率，不同报价请分批。重复识别仅在单个文件内生效。跨省报价、退件冲销、阶梯优惠、体积折算等复杂场景须先单独处理。仅第一张表，包括隐藏行，12 MB 以内，最多 5 万条，XLSX 解压所读内容小于 32 MB。无法读取时建议改存 UTF-8 CSV。
 
-如果需要分省批量核算，或遇到特殊计价方式，欢迎在 [Issues](https://github.com/suoyong20-droid/yundan-check/issues) 描述规则。只使用虚构数字，**不要上传真实账单、联系方式、单号或合同**。
+如果同一份账单含有多组省份报价，欢迎[反馈分省核算需求](https://github.com/suoyong20-droid/yundan-check/issues/new?title=分省核算需求)。例如，甲省每续 1 kg 加 1.50 元，乙省每续 0.5 kg 加 2 元。只使用虚构数字，**不要上传真实账单、联系方式、单号或合同**。
 
 ## 可选的命令行和 Agent 用法
 
@@ -37,6 +37,14 @@ node scripts/check.cjs examples/bill.csv report.csv 1 3.50 1 1.50
 node tests/check.cjs
 ```
 
-也可将含 `SKILL.md` 的目录交给支持本地技能的助手，仅在脱敏副本上操作。网页不依赖 AI。若通过其他助手处理，请另行确认该助手的数据处理方式。
+使用支持本地技能的助手时，可以解压上方的免费技能包，或通过 [Skills CLI](https://skills.sh/docs) 安装本仓库里的单价版。
+
+```sh
+npx skills add suoyong20-droid/yundan-check --skill yundan-check
+```
+
+试用时可以这样提问：“用 yundan-check 核对示例账单。首重 1 kg 收 3.50 元，续重每 1 kg 收 1.50 元。偏高和偏低分开列出，重复运单只标记，不统计差额。”
+
+只将脱敏副本交给助手。网页不依赖 AI。若通过其他助手处理，请另行确认该助手的数据处理方式。
 
 Offline courier invoice audit for Chinese e-commerce. Recompute first-weight and incremental fees, flag duplicated tracking IDs and mismatched billable weights, and export Excel reports locally. MIT licensed.
